@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs TONE3000: VST3, LV2, CLAP plugins, standalone app, factory presets,
-# desktop entry, and icon — all user-local, no sudo required.
+# desktop entry, and icon -- all user-local, no sudo required.
 set -euo pipefail
 
 TONE3000_VERSION="0.0.2"
@@ -54,7 +54,6 @@ payload_dir="${payload_dirs[0]}"
 mkdir -p "${manifest_root}"
 : >"${manifest_tmp}"
 
-# VST3
 echo "Installing VST3 to ${plugin_vst3_dir} ..."
 if [[ -d "${payload_dir}/TONE3000.vst3" ]]; then
   mkdir -p "${plugin_vst3_dir}"
@@ -63,7 +62,6 @@ if [[ -d "${payload_dir}/TONE3000.vst3" ]]; then
   record_manifest "${plugin_vst3_dir}/TONE3000.vst3"
 fi
 
-# LV2
 echo "Installing LV2 to ${plugin_lv2_dir} ..."
 if [[ -d "${payload_dir}/TONE3000.lv2" ]]; then
   mkdir -p "${plugin_lv2_dir}"
@@ -72,7 +70,6 @@ if [[ -d "${payload_dir}/TONE3000.lv2" ]]; then
   record_manifest "${plugin_lv2_dir}/TONE3000.lv2"
 fi
 
-# CLAP
 echo "Installing CLAP to ${plugin_clap_dir} ..."
 if [[ -f "${payload_dir}/TONE3000.clap" ]]; then
   mkdir -p "${plugin_clap_dir}"
@@ -80,7 +77,6 @@ if [[ -f "${payload_dir}/TONE3000.clap" ]]; then
   record_manifest "${plugin_clap_dir}/TONE3000.clap"
 fi
 
-# Standalone binary
 echo "Installing standalone app to ${standalone_dir} ..."
 if [[ -f "${payload_dir}/TONE3000" ]]; then
   mkdir -p "${standalone_dir}"
@@ -88,7 +84,6 @@ if [[ -f "${payload_dir}/TONE3000" ]]; then
   record_manifest "${standalone_dir}/TONE3000"
 fi
 
-# Factory presets
 if compgen -G "${payload_dir}/factory-presets/*.t3kpreset" >/dev/null; then
   echo "Installing factory presets to ${factory_presets_dir} ..."
   mkdir -p "${factory_presets_dir}"
@@ -97,7 +92,6 @@ if compgen -G "${payload_dir}/factory-presets/*.t3kpreset" >/dev/null; then
   # Don't record each preset; the directory is tracked as a whole.
 fi
 
-# Desktop entry + icon
 desktop_entry="${desktop_dir}/tone3000.desktop"
 icon_file="${icon_dir}/512x512/apps/tone3000.png"
 if [[ -f "${payload_dir}/tone3000.png" ]]; then

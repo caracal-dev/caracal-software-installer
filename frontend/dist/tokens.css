@@ -1,0 +1,82 @@
+/* Hallmark · tokens · Midnight (warm) — theme layer. Single source of truth.
+ * paper=dark (L14) · display=serif+weighty-sans hybrid · accent=warm amber
+ */
+:root {
+  /* -- surface --------------------------------------------------------- */
+  --color-paper:    oklch(14% 0.012 60);
+  --color-paper-2:  oklch(17% 0.014 65);
+  --color-paper-3:  oklch(21% 0.015 70);
+
+  /* -- ink & neutrals (warm-tinted, never flat grey) ------------------ */
+  --color-ink:      oklch(93% 0.012 75);
+  --color-ink-2:    oklch(77% 0.018 70);
+  --color-muted:    oklch(62% 0.016 65);
+  --color-rule:     oklch(30% 0.010 65);
+  --color-rule-2:   oklch(38% 0.012 60);
+  --color-scrim:    oklch(14% 0.012 60 / 0.78);
+
+  /* -- accent (single warm hue; highlighter, not a colour block) ------- */
+  --color-accent:      oklch(72% 0.150 65);
+  --color-accent-2:    oklch(76% 0.150 70);
+  --color-accent-ink:  oklch(17% 0.020 60);
+  --color-focus:       oklch(82% 0.150 85);
+
+  /* -- semantics -------------------------------------------------------- */
+  --color-success:     oklch(70% 0.130 150);
+  --color-danger:      oklch(60% 0.185 25);
+  --color-danger-2:    oklch(72% 0.110 20);
+  --color-wash-accent: oklch(23% 0.045 65);
+  --color-wash-success: oklch(20% 0.030 150);
+  --color-wash-danger: oklch(20% 0.035 25);
+
+  /* -- fonts (2 + 1: serif display - sans body - mono technical register) */
+  --font-display: "IBM Plex Serif", Georgia, serif;
+  --font-body:    "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  /* -- type scale (major third 1.25 from 16px) ------------------------- */
+  --text-xs:      0.72rem;
+  --text-sm:      0.8rem;
+  --text-base:    1rem;
+  --text-md:      1.25rem;
+  --text-lg:      1.5625rem;
+  --text-xl:      1.9531rem;
+  --text-2xl:     2.4414rem;
+  --text-3xl:     3.0518rem;
+  --text-display: clamp(1.9rem, 3vw, 3rem);
+
+  /* -- space (4pt scale) ------------------------------------------------- */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* -- motion (Midnight 0.9x -- snappy, technical; fade-dominant) ------- */
+  --dur-micro: 110ms;
+  --dur-short: 200ms;
+  --dur-long:  380ms;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* -- geometry ---------------------------------------------------------- */
+  --radius-card:   16px;
+  --radius-control: 8px;
+  --radius-input:   8px;
+  --radius-pill:    999px;
+
+  /* -- z (named scale) ----------------------------------------------------- */
+  --z-raised:  10;
+  --z-sticky:  200;
+  --z-modal:   400;
+  --z-toast:   500;
+
+  /* -- typography controls -------------------------------------------------- */
+  --tracking-label:   0.08em;
+  --tracking-display: -0.02em;
+}

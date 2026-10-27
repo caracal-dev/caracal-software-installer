@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Caracal Software Installer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/main.css" />
   </head>
   <body>
@@ -12,7 +18,6 @@
         <div class="brand-card">
           <img class="brand-mark" src="/assets/images/caracal.png" alt="Caracal logo" />
           <div>
-            <p class="eyebrow">Caracal OS</p>
             <h1>Software Installer</h1>
           </div>
         </div>
@@ -25,16 +30,15 @@
       <main id="top" class="main-panel">
         <section class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">Audio plugin software installer by Caracal OS</p>
             <h2>Caracal OS Audio Software Centre</h2>
             <p id="hero-summary">
               Browse the catalog, queue installs and uninstalls, and run the same backend actions without living in the terminal.
             </p>
           </div>
-          <div class="hero-mark-pane" aria-hidden="true">
+          <figure class="hero-mark-figure" aria-hidden="true">
             <img class="hero-mark" src="/assets/images/caracal-splash.svg" alt="" />
-            <p class="hero-mark-caption">Caracal Software Installer</p>
-          </div>
+            <figcaption class="hero-mark-caption">Caracal Software Installer</figcaption>
+          </figure>
         </section>
 
         <section class="toolbar">
@@ -65,9 +69,9 @@
         <section class="content-grid">
           <section class="library-panel panel">
             <div class="panel-header">
-              <div>
-                <p class="panel-eyebrow">Packages</p>
-                <h3 id="package-count">0 items</h3>
+              <div class="panel-heading">
+                <h3>Packages</h3>
+                <p id="package-count" class="panel-count">0 items</p>
               </div>
               <div id="queue-pill" class="queue-pill">0 selected</div>
             </div>
@@ -77,8 +81,7 @@
           <section class="detail-column">
             <section class="detail-panel panel">
               <div class="panel-header">
-                <div>
-                  <p class="panel-eyebrow">Sidebar</p>
+                <div class="panel-heading">
                   <h3 id="sidebar-title">Download Queue</h3>
                 </div>
                 <span id="sidebar-status" class="status-badge neutral">0 selected</span>
@@ -95,10 +98,7 @@
                 <div id="queue-body" class="queue-body"></div>
                 <div class="queue-log-block">
                   <div class="queue-log-header">
-                    <div>
-                      <p class="panel-eyebrow">Run Log</p>
-                      <h4>Installer output</h4>
-                    </div>
+                    <h4>Installer output</h4>
                     <span id="run-state" class="status-badge neutral">Idle</span>
                   </div>
                   <div id="log" class="log-output"></div>
@@ -122,7 +122,6 @@
       <section class="settings-dialog">
         <div class="settings-header">
           <div>
-            <p class="panel-eyebrow">Preferences</p>
             <h3 id="settings-title">Settings</h3>
           </div>
           <button id="settings-close-button" class="icon-button" type="button" aria-label="Close settings" title="Close settings">

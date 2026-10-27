@@ -30,7 +30,7 @@ else
   rm -f  "${icon_dir}/32x32/apps/tone3000.png" 2>/dev/null || true
 fi
 
-# Factory presets — remove only the ones shipped with the tarball (cleanup
+# Factory presets -- remove only the ones shipped with the tarball (cleanup
 # was already done by manifest if present, but handle the case where the
 # manifest never recorded them).
 rm -f "${factory_presets_dir}"/*.t3kpreset 2>/dev/null || true

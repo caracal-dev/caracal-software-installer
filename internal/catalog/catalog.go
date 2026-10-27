@@ -518,6 +518,7 @@ func Build(scriptDir string, downloadLookup map[string]downloadindex.Entry) []*C
 					Name:        "Open & Free DAWs",
 					Description: "Sequencers and workstation-style tools available as free or open-source Linux builds.",
 					Packages: []*Package{
+						appImagePackage("audacity", "Audacity", "Open-source cross-platform audio editor and recorder distributed as a Linux AppImage.", "audacity"),
 						appImagePackage("helio", "Helio", "Open-source music sequencer for desktop and mobile platforms.", "helio"),
 						appImagePackage("shoopdaloop", "Sander Vocke", "Live looping application with DAW elements distributed as an AppImage.", "shoopdaloop"),
 						appImagePackage("stargate", "Stargate", "Cross-platform all-in-one DAW and plugin suite distributed as an AppImage.", "stargate"),

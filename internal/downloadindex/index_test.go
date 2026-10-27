@@ -7,6 +7,31 @@ import (
 	"testing"
 )
 
+func TestLoadExpandsVersionPlaceholderInURL(t *testing.T) {
+	indexPath := writeTestIndex(t, strings.Join([]string{
+		"id,name,version,url,project_website",
+		"audacity,Audacity,4.0.1,https://example.test/download/Audacity-{version}/audacity-linux-{version}-x86_64.AppImage,https://example.test/site",
+	}, "\n"))
+
+	lookup, err := Load(indexPath)
+	if err != nil {
+		t.Fatalf("Load returned error: %v", err)
+	}
+
+	entry, ok := lookup["audacity"]
+	if !ok {
+		t.Fatalf("audacity entry missing from lookup")
+	}
+
+	want := "https://example.test/download/Audacity-4.0.1/audacity-linux-4.0.1-x86_64.AppImage"
+	if entry["url"] != want {
+		t.Fatalf("unexpected url %q; want %q", entry["url"], want)
+	}
+	if entry["version"] != "4.0.1" {
+		t.Fatalf("unexpected version %q", entry["version"])
+	}
+}
+
 func TestGetReturnsFieldValue(t *testing.T) {
 	indexPath := writeTestIndex(t, strings.Join([]string{
 		"id,name,url,repo_url,project_website",

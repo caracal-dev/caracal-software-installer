@@ -296,10 +296,22 @@ func loadRows(indexPath string) ([]Entry, error) {
 			}
 			row[key] = ""
 		}
+		expandVersionInURL(row)
 		rows = append(rows, row)
 	}
 
 	return rows, nil
+}
+
+// expandVersionInURL substitutes the {version} placeholder in an entry's URL
+// with the value of its version column, so versioned release URLs only need
+// the version column bumped when a new release ships.
+func expandVersionInURL(entry Entry) {
+	version := entry["version"]
+	if version == "" || !strings.Contains(entry["url"], "{version}") {
+		return
+	}
+	entry["url"] = strings.ReplaceAll(entry["url"], "{version}", version)
 }
 
 func validateHeader(header []string) error {

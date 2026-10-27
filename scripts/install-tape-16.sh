@@ -55,7 +55,6 @@ DEB_EXTRACT="/tmp/tape-16-deb-extract"
 mkdir -p "${DEB_EXTRACT}"
 dpkg-deb -x "${DEB_PATH}" "${DEB_EXTRACT}"
 
-# Install to /opt/tape-16
 rm -rf /opt/tape-16
 if [ -d "${DEB_EXTRACT}/opt/tape16" ]; then
     cp -a "${DEB_EXTRACT}/opt/tape16" /opt/tape-16
@@ -69,7 +68,6 @@ else
     exit 1
 fi
 
-# Install desktop integration to /usr/local
 mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons/hicolor/256x256/apps /usr/local/share/icons/hicolor/1024x1024/apps
 
 if [ -d "${DEB_EXTRACT}/usr/share/applications" ]; then
@@ -88,7 +86,6 @@ if [ -d "${DEB_EXTRACT}/usr/share/metainfo" ]; then
     cp -a "${DEB_EXTRACT}/usr/share/metainfo/." /usr/local/share/metainfo/
 fi
 
-# Fix desktop entries to point to /opt/tape-16 and /usr/local paths
 for desktop in /usr/local/share/applications/*tape*.desktop /usr/local/share/applications/TAPE*.desktop; do
     [ -f "${desktop}" ] || continue
     sed -i \
@@ -100,7 +97,6 @@ for desktop in /usr/local/share/applications/*tape*.desktop /usr/local/share/app
         "${desktop}"
 done
 
-# Create wrapper script
 cat > /usr/local/bin/tape16 <<'WRAPPER'
 #!/usr/bin/env bash
 exec /opt/tape-16/tape16 "$@"
