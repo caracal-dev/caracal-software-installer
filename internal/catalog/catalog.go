@@ -426,15 +426,17 @@ func Build(scriptDir string, downloadLookup map[string]downloadindex.Entry) []*C
 							Name:        "REAPER",
 							Vendor:      "Cockos",
 							Summary:     "Fast commercial DAW with unrestricted evaluation.",
-							Description: "Installs REAPER into /opt/REAPER and publishes a system desktop entry and icon in /usr/local. The installer also seeds plugin search paths in the target user's REAPER config when sudo is used.",
+							Description: "Installs REAPER into /opt/REAPER (or /var/opt/REAPER on immutable systems where /opt is read-only) and publishes desktop entries and icons in /usr/local (or /var/usrlocal plus the target user's ~/.local/share). The installer also seeds plugin search paths in the target user's REAPER config when sudo is used.",
 							Notes: []string{
-								"Requires sudo because it writes to /opt and /usr/local.",
+								"Requires sudo because it writes to the system install and integration prefixes.",
 								"Preserves compatibility with Caracal's existing REAPER install approach.",
 							},
 							Links: linkForID("reaper"),
 							InstalledMarkers: []string{
 								"/opt/REAPER/reaper",
+								"/var/opt/REAPER/reaper",
 								"/usr/local/share/applications/cockos-reaper.desktop",
+								"/var/usrlocal/share/applications/cockos-reaper.desktop",
 							},
 							InstallActions: []Action{
 								{Title: "Install REAPER", Exec: sudoScript("install-reaper.sh")},
